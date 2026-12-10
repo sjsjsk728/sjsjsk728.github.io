@@ -1,0 +1,127 @@
+/* ============================================
+   HH 仿站样式表
+   移动优先：默认规则给手机，@media 给宽屏升级
+   ============================================ */
+
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  color: #2424ae;
+  /* TODO 5：换一个属于你自己网站的背景色 */
+  background-color: hsl(158, 53%, 92%);
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 顶部导航：横着排队，深色底白字 */
+.topnav {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.topnav a {
+  color: #185FA5;
+  text-decoration: none;   /* 去掉链接下划线 */
+  font-weight: bold;
+}
+
+/* 鼠标放上去显示下划线——你的交互练习 */
+.topnav a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  /* TODO 6：换成你网站的标题颜色 */
+  color: #48933c;
+  font-size: 28px;
+}
+
+/* Hero 区：把标题、介绍、按钮包在一起 */
+.hero {
+  margin: 24px 0;
+}
+
+.hero-text {
+  font-size: 17px;
+}
+
+/* CTA 按钮：一眼能看到的"行动入口" */
+.btn {
+  display: inline-block;          /* 让内联的 a 变得能设宽高和内边距 */
+  background-color: #185FA5;
+  color: #FFFFFF;
+  padding: 10px 24px;
+  border-radius: 24px;            /* 胶囊形状 */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* 按钮的 hover 效果：加深背景色（模板⑥要写的"交互效果"） */
+.btn:hover {
+  background-color: #0E4170;
+}
+
+/* 页脚：和正文隔开，小字灰色 */
+footer {
+  border-top: 1px solid #CCCCCC;
+  margin-top: 40px;
+  padding: 16px 0;
+  font-size: 13px;
+  color: #777777;
+}
+
+/* 卡片区：手机竖排，宽屏横排（第三课的核心考点） */
+.cards {
+  display: flex;
+  flex-direction: column;  /* 手机：竖着排 */
+  gap: 8px;                /* 手机：小间距 */
+  margin: 24px 0;
+}
+
+.card {
+  background-color: #F5F8FC;
+  border: 2px solid #185FA5;
+  border-radius: 12px;
+  padding: 16px;
+  text-decoration: none;
+  color: #333333;
+}
+
+.card strong {
+  font-size: 18px;
+  display: block;          /* 标题独占一行 */
+  margin-bottom: 4px;
+}
+
+.date {
+  font-size: 13px;
+  color: #777777;
+}
+
+/* 宽屏（≥600px）升级：横排 + 大间距 */
+@media (min-width: 600px) {
+  .cards {
+    flex-direction: row;
+    gap: 24px;
+  }
+}
+
+
+/* ==== 主图样式（hero-img） ==== */
+.hero-img {
+  display: block;          /* 让图片独占一行，不跟文字挤在一起 */
+  width: 100%;             /* 手机上撑满整行 */
+  height: auto;            /* 高度按比例自动缩放，图片不变形 */
+  border-radius: 12px;     /* 圆角，和卡片风格一致 */
+  margin-top: 16px;
+}
+
+/* 宽屏升级：限高裁剪，避免大图占满整屏 */
+@media (min-width: 600px) {
+  .hero-img {
+    max-height: 340px;
+    object-fit: cover;     /* 裁掉多余部分保持画面填满 */
+  }
+}
